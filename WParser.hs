@@ -17,7 +17,7 @@ module WParser ( parse,
     -- only two of the statement types above are supported, the rest are undefined.
     -- please implement them
     stmt = varDeclStmt +++ assignStmt +++ ifStmt +++ whileStmt +++ 
-           blockStmt +++ emptyStmt +++ printStmt
+           blockStmt +++ emptyStmt +++ printStmt +++ function
            -- +++ function +++ get
 
     emptyStmt = 
@@ -59,6 +59,11 @@ module WParser ( parse,
                 many stmt >>= \blks ->
                 symbol "}">> return (Block blks)
 
+    function =  keyword "func" >>
+                identifier >>= \e -> 
+                parens params >>= \prms ->
+                blockStmt >>= \blk ->
+                return (Print  prms)
 
     -- the only kind of expression supported for now is stringLiterals
     -- implement the full expression language of W
@@ -134,7 +139,7 @@ module WParser ( parse,
     -- Parser utilities --
     ----------------------
 
-    keywords = words "var if else while"
+    keywords = words "var if else while func"
     isKeyword s = s `elem` keywords
 
     keyword s = 
@@ -226,7 +231,12 @@ module WParser ( parse,
                 many (sat (/= '\n')) >>
                 whitespace ) +++ return ()
     
+    ign = (
+            many (sat (/= '\n')) >>
+            whitespace ) +++ return ()
 
+    params = many (sat (/= ')')) >>= \params -> 
+            return (Val (VString params))
     
     parens p = 
         symbol "(" >> 
