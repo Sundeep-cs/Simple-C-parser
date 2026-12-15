@@ -16,6 +16,7 @@ module WParser ( parse,
 
     -- only two of the statement types above are supported, the rest are undefined.
     -- please implement them
+    stmt, varDeclStmt, assignStmt, ifStmt, whileStmt, blockStmt, emptyStmt, printStmt, function :: Parser WStmt
     stmt = varDeclStmt +++ assignStmt +++ ifStmt +++ whileStmt +++ 
            blockStmt +++ emptyStmt +++ printStmt +++ function
            -- +++ function +++ get
@@ -67,26 +68,28 @@ module WParser ( parse,
 
     -- the only kind of expression supported for now is stringLiterals
     -- implement the full expression language of W
+    expr, stringLiteral, boolean, numeric, varMem :: Parser WExp
     expr = nine +++ stringLiteral
-    --boolExp +++ numExpr +++ stringLiteral +++ numeric +++ boolean +++ varMem
-    --stringLiteral +++ boolean +++ numExpr +++ numeric +++ boolExpr +++ varMem
 
     -- stringLiterals can contain \n characters
+    stringChar :: Parser Char
+    stringChar = (char '\\' >> char 'n' >> return '\n') 
+                 +++ sat (/= '"')
     stringLiteral = char ('"') >>
                     many stringChar >>= \s ->
                     char ('"') >>
                     whitespace >>
                     return (Val (VString s))
-    stringChar = (char '\\' >> char 'n' >> return '\n') 
-                 +++ sat (/= '"')
     boolean = (keyword "true" >> return (Val (VBool True))) +++
               (keyword "false" >> return (Val (VBool False)))
     numeric = (symbol "-" >> nat >>= \a -> (return (Val (VInt (-a))))) +++
               (nat >>= \a -> (return (Val (VInt a))))
     varMem = identifier >>= \e -> return (Var e)
 
+    sign :: Num a => String -> a -> a
     sign "-"  a = -a
     sign _    a = a
+    toOp :: String -> WExp -> WExp -> WExp
     toOp "+" = Plus
     toOp "-" = Minus
     toOp "*" = Multiplies
@@ -100,6 +103,7 @@ module WParser ( parse,
     toOp "&&" = And
     toOp "||" = Or
     
+    nine,eight,seven, six, five, four, three, two, one :: Parser WExp
     nine  = eight >>= nineP
     eight = seven >>= eightP
     seven = six   >>= sevenP
@@ -110,6 +114,7 @@ module WParser ( parse,
     two   = (parens nine) +++ one
     one   = numeric +++ boolean +++ varMem
 
+    nineP, eightP, sevenP, sixP, fiveP, fourP :: WExp -> Parser WExp
     nineP  left = (symbol "||" >>
                   eight >>= \right ->
                   nineP (Or left right))
