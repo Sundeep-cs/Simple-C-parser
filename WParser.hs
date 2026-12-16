@@ -62,9 +62,9 @@ module WParser ( parse,
 
     function =  keyword "func" >>
                 identifier >>= \e -> 
-                parens params >>= \prms ->
+                parens param >>= \prms ->
                 blockStmt >>= \blk ->
-                return (Print  prms)
+                return (Function prms blk)
 
     -- the only kind of expression supported for now is stringLiterals
     -- implement the full expression language of W
@@ -241,7 +241,12 @@ module WParser ( parse,
             whitespace ) +++ return ()
 
     params = many (sat (/= ')')) >>= \params -> 
-            return (Val (VString params))
+            return ( (VString params))
+
+    param = (identifier >>= \str ->
+            symbol "," >>
+            param >>=  \prm ->
+            return [VString str]) +++ return []
     
     parens p = 
         symbol "(" >> 

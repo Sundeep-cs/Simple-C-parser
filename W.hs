@@ -44,6 +44,7 @@ module W ( WValue(..),
                | While WExp WStmt
                | Block [WStmt]
                | Print WExp
+               | Function [WValue] WStmt
                  deriving Show
 
     -- some useful helper functions
