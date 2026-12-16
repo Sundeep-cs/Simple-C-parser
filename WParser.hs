@@ -241,12 +241,13 @@ module WParser ( parse,
             whitespace ) +++ return ()
 
     params = many (sat (/= ')')) >>= \params -> 
-            return ( (VString params))
+            return ( [(VString params)])
 
     param = (identifier >>= \str ->
-            symbol "," >>
+            symbol "," >>= \_ ->
             param >>=  \prm ->
-            return [VString str]) +++ return []
+            return ((VString str):prm)) +++
+            (identifier >>= \str -> return ([VString str])) +++ return []
     
     parens p = 
         symbol "(" >> 

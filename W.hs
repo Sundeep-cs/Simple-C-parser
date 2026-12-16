@@ -134,6 +134,8 @@ module W ( WValue(..),
                       | otherwise = VBool (asBool (eval e2 m))
     
     eval (Not e) m = VBool $ not $ asBool $ eval e m
+
+
     
     ----------
     -- exec --
@@ -172,3 +174,8 @@ module W ( WValue(..),
     
     exec (Print e) m = putStr (show (eval e m)) >> return m
 
+    exec (Function parameters block) m = calc parameters >> return m
+
+    calc :: [WValue] -> IO()
+    calc [] = putStr "<- end" >> return ()
+    calc (a :xs) = putStr (show a) >> putStr ("--") >> calc (xs) >> return ()

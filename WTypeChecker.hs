@@ -136,6 +136,8 @@ typeOk (Block blk) = do
     memRe<-get
     put (popTyMarker memRe)
 
+typeOk (Function prm blk) = return ()
+
 typeLis [] = typeOk Empty
 typeLis [a] = do typeOk a
 typeLis (h:til) =do
