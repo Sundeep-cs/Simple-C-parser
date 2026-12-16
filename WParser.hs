@@ -10,7 +10,7 @@ module WParser ( parse,
     -----------------------------
     -- This is the main parser --
     -----------------------------
-    wprogram = whitespace >> many stmt >>= \ss -> return (Block ss)
+    wprogram = whitespace >> many stmt >>= \ss -> return (Block (ss++[DebugMEM]))
     -- a program is a sequence of statements; the parser returns them
     -- as a single block-statement
 
@@ -61,10 +61,10 @@ module WParser ( parse,
                 symbol "}">> return (Block blks)
 
     function =  keyword "func" >>
-                identifier >>= \e -> 
+                identifier >>= \name -> 
                 parens param >>= \prms ->
                 blockStmt >>= \blk ->
-                return (Function prms blk)
+                return (Function name prms blk)
 
     -- the only kind of expression supported for now is stringLiterals
     -- implement the full expression language of W

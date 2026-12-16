@@ -8,13 +8,21 @@ module W ( WValue(..),
                 | VBool Bool 
                 | VString String
                 | VMarker
-                  deriving Eq
-    
+                | FunctionHeader [WValue] WStmt
+                  --deriving Eq
+    instance Eq WValue where
+        VInt a              == VInt b              = a == b
+        VBool a             == VBool b             = a == b
+        VString a           == VString b           = a == b
+        VMarker             == VMarker             = True
+        FunctionHeader _ _ == FunctionHeader _ _ = error "Eq WValue: cannot compare FunctionHeader"
+        _                   == _                   = False
     instance Show WValue where
         show (VInt i) = show i
         show (VBool b) = show b
         show (VString s) = s
         show (VMarker) = "_"
+        show (FunctionHeader pram stat) = "\nParameter: " ++ show pram ++"\n" ++ "Block: " ++show stat ++ "\n"
 
     data WExp = Val WValue
                 
@@ -44,7 +52,8 @@ module W ( WValue(..),
                | While WExp WStmt
                | Block [WStmt]
                | Print WExp
-               | Function [WValue] WStmt
+               | Function String [WValue] WStmt
+               | DebugMEM
                  deriving Show
 
     -- some useful helper functions
@@ -57,7 +66,7 @@ module W ( WValue(..),
     ----------
     -- eval --
     ----------
-    type Memory = [(String, WValue)]
+    type Memory = [(String, WValue)] 
     
     marker = ("|", VMarker)
     isMarker (x, _) = x == "|"
@@ -68,7 +77,7 @@ module W ( WValue(..),
     
     eval (Var s) m =
       case lookup s m of
-        Nothing -> error $ "Unknown variable " ++ s ++ " in memory " ++ show m
+        Nothing -> error $ "Unknown variable " ++ s ++ " in memory " ++ show m ++ show "\n"
         Just v -> v
     
     eval (Plus e1 e2) m =
@@ -174,7 +183,10 @@ module W ( WValue(..),
     
     exec (Print e) m = putStr (show (eval e m)) >> return m
 
-    exec (Function parameters block) m = calc parameters >> return m
+    exec (DebugMEM) m = putStr (show m) >> return m
+
+    exec (Function name param blk) m =  return ((name, FunctionHeader param blk):m)
+        --calc parameters >> return m
 
     calc :: [WValue] -> IO()
     calc [] = putStr "<- end" >> return ()
