@@ -20,7 +20,6 @@ module Main where
     
       let prog = parse wprogram str 
     
-      when debug $ print "AST:" >> print prog
       let ast = case prog of 
                   [(p, [])] -> p
                   [(_, inp)] -> error ("Unused program text: " 
