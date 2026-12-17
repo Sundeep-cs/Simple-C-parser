@@ -1,0 +1,28 @@
+// Fibonacci
+// Looked up if it was possible to make a
+// Fibonacci program without recursion or array
+
+//Input:
+var n = $inp;
+
+//Initial Variables
+var i = 0;
+var psum = 1;
+var sum = 0;
+
+//base cases
+if (i==0){sum =0;}
+if (i==1){sum = 1;}
+
+//rest cases
+while (i<n) {
+	var temp = sum;
+	sum = sum + psum;
+	psum = temp;
+
+	i = i+1;
+}
+
+//Output:
+print sum;
+print "\n";

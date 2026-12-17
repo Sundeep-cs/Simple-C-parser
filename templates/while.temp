@@ -1,0 +1,12 @@
+//While Loop test
+
+
+var n = $init;
+
+while ($cond)
+{
+	print $check;
+    print " ";
+	n = $jump;
+}
+print "\n";

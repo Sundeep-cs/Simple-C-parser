@@ -8,6 +8,6 @@ test:
 debug:
 	./w -d test.w
 clean:
-	rm *.o *.hi *.w w
+	rm *.o *.hi w
 run-test:
 	bash test_cases.sh

@@ -1,0 +1,9 @@
+//Advance expressions
+
+var expr1 = $inp1;
+var expr2 = $inp2;
+var expr = expr1 $op expr2;
+
+print "$inp1 $op $inp2 = " ;
+print expr;
+print "\n";

@@ -1,0 +1,43 @@
+// Arithmetic Tests - Basic
+
+//input
+
+var inp1 = $inp1;
+var inp2 = $inp2;
+
+var plus = inp1 + inp2;
+var minus = inp1 - inp2;
+var div = inp1 / inp2;
+var multi = inp1 * inp2;
+
+//Output addition
+print inp1;
+print "+";
+print inp2;
+print "=";
+print plus;
+print " ";
+
+//Output subtraction
+print inp1;
+print "-";
+print inp2;
+print "=";
+print minus;
+print " ";
+
+//Output multiplication
+print inp1;
+print "*";
+print inp2;
+print "=";
+print multi;
+print " ";
+
+//Output division
+print inp1;
+print "/";
+print inp2;
+print "=";
+print div;
+print "\n";

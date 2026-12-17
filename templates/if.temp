@@ -1,0 +1,15 @@
+// If statement test
+
+var a = $inp1;
+var b = $inp2;
+var condition = $inp1 $op $inp2;
+
+if(condition)
+{
+	print "Condition Statisfied!";
+}
+else
+{
+	print "Condition Failed";
+}
+print "\n";

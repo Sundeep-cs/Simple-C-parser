@@ -1,0 +1,4 @@
+$vars
+
+print $print;
+print "\n";

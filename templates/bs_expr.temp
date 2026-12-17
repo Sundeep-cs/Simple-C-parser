@@ -1,0 +1,6 @@
+//Basic expressions
+
+var expr = $inp1 $op $inp2;
+
+print "$inp1 $op $inp2 = " ;
+print expr;

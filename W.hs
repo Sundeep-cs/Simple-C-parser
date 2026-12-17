@@ -191,7 +191,7 @@ module W ( WValue(..),
 
     exec (Call name args) m = case lookup name m of 
                                     Nothing -> error "function not yet defined"
-                                    Just (FunctionHeader param (Block blk)) | length param == length args -> exec (Block ((initArgs param args)++ blk) ) m
+                                    Just (FunctionHeader param (Block blk)) | length param == length args -> exec (Block ((initArgs param args m)++ blk) ) m
                                     Just (FunctionHeader param (Block blk)) -> error $ "Expected number of arguments and paramter to match\nHowever received " 
                                                                             ++ show (length args) ++ " arguments to fit " ++ show (length param) ++ " parameters"
                                     Just (_) -> error $ name ++ "is a varible and not a function, perhaps try removing  ()"
@@ -200,6 +200,6 @@ module W ( WValue(..),
     calc [] = putStr "<- end" >> return ()
     calc (a :xs) = putStr (show a) >> putStr ("--") >> calc (xs) >> return ()
 
-    initArgs :: [WValue] -> [WExp] -> [WStmt]
-    initArgs [] [] = []
-    initArgs (VString p:aram) (a:rgs) = (VarDecl p a):(initArgs aram rgs)
+    initArgs :: [WValue] -> [WExp] -> Memory -> [WStmt]
+    initArgs [] [] mem = []
+    initArgs (VString p:aram) (a:rgs) mem = (VarDecl p (Val(eval a mem))):(initArgs aram rgs mem)
