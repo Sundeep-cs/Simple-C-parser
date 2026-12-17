@@ -10,7 +10,7 @@ module WParser ( parse,
     -----------------------------
     -- This is the main parser --
     -----------------------------
-    wprogram = whitespace >> many stmt >>= \ss -> return (Block (ss++[DebugMEM]))
+    wprogram = whitespace >> many stmt >>= \ss -> return (Block (ss))-- ++[DebugMEM]))
     -- a program is a sequence of statements; the parser returns them
     -- as a single block-statement
 
@@ -18,7 +18,7 @@ module WParser ( parse,
     -- please implement them
     stmt, varDeclStmt, assignStmt, ifStmt, whileStmt, blockStmt, emptyStmt, printStmt, function :: Parser WStmt
     stmt = varDeclStmt +++ assignStmt +++ ifStmt +++ whileStmt +++ 
-           blockStmt +++ emptyStmt +++ printStmt +++ function
+           blockStmt +++ emptyStmt +++ printStmt +++ function +++ call
            -- +++ function +++ get
 
     emptyStmt = 
@@ -65,6 +65,11 @@ module WParser ( parse,
                 parens param >>= \prms ->
                 blockStmt >>= \blk ->
                 return (Function name prms blk)
+
+    call =  identifier >>= \name -> 
+            parens arg >>= \arguments ->
+            symbol ";" >>
+            return (Call name arguments)
 
     -- the only kind of expression supported for now is stringLiterals
     -- implement the full expression language of W
@@ -248,6 +253,12 @@ module WParser ( parse,
             param >>=  \prm ->
             return ((VString str):prm)) +++
             (identifier >>= \str -> return ([VString str])) +++ return []
+
+    arg = (expr >>= \val ->
+            symbol "," >>= \_ ->
+            arg >>=  \args ->
+            return ( val:args)) +++
+            (expr >>= \val -> return ([val])) +++ return []
     
     parens p = 
         symbol "(" >> 

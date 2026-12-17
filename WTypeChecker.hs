@@ -138,6 +138,7 @@ typeOk (Block blk) = do
 
 typeOk (Function name prm blk) = return ()
 typeOk (DebugMEM) = return()
+typeOk (Call name args) = return ()
 
 typeLis [] = typeOk Empty
 typeLis [a] = do typeOk a
