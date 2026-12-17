@@ -327,9 +327,13 @@ assert_equal "Hello, my name bob" "$(./w function_tests/test3.w)"
 assert_equal "10" "$(./w function_tests/test4.w)"
 assert_equal "4936" "$(./w function_tests/test5.w)"
 assert_equal "4-9-36" "$(./w function_tests/test6.w)"
-assert_equal "The area of square with side length 3 is 9\nThe area of square with side length 8 is 64" "$(./w function_tests/test7.w)"
-assert_equal "hello, my name is\nSundeep Chidambaram" "$(./w function_tests/test8.w)"
-assert_equal "joe\nbob\njoe" "$(./w function_tests/test9.w)"
+assert_equal "The area of square with side length 3 is 9
+The area of square with side length 8 is 64" "$(./w function_tests/test7.w)"
+assert_equal "hello, my name is
+Sundeep Chidambaram" "$(./w function_tests/test8.w)"
+assert_equal "joe
+bob
+joe" "$(./w function_tests/test9.w)"
 assert_equal "H H E E E L L L L L L O O " "$(./w function_tests/test10.w)"
 assert_equal "
 ##   ##  ######  ##
@@ -342,4 +346,4 @@ assert_equal "/_\ /_\ /_\ /_\ /_\ done" "$(./w function_tests/test13.w)"
 assert_equal ".-.-.-.-." "$(./w function_tests/test14.w)"
 assert_equal "they did absolutely nothing ;(" "$(./w function_tests/test15.w)"
 
-#kill
+kill

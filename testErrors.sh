@@ -1,3 +1,4 @@
+make compile
 count=1
 test() {
     local str="$1"
@@ -80,4 +81,15 @@ test "print false||false;"
 echo ""
 test "print !true;"
 echo ""
-test "var n = 0-4; while (n<=8){print \"T: \"; print n; n=n+1; print \", \";} {print \"times_up\";}"
+test 'var n = 0-4; while (n<=8){print "T: "; print n; n=n+1; print ", ";} {print "times_up";}'
+test 'func main(){} func main(){}'
+test 'var main = "3";func main(){}'
+test 'main();'
+test 'var  main = "a"; main();'
+test 'func main(p1, p2){} main();'
+test 'func main(p1, p2){} main(3, 4, 5);'
+test 'func main(p1, p2){print p1+p2;} main("Hola", 4);'
+test 'func main(p1, p2){if (p1){print "hello";}} main(3, 4);'
+
+rm ./test.w
+make clean

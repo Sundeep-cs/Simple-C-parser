@@ -186,15 +186,18 @@ module W ( WValue(..),
 
     exec (DebugMEM) m = putStr (show m) >> return m
 
-    exec (Function name param blk) m =  return ((name, FunctionHeader param blk):m)
+    exec (Function name param blk) m =  case lookup name m of
+                                            Nothing -> return ((name, FunctionHeader param blk):m)
+                                            Just (FunctionHeader _ _) -> error $ "Invalid name, a function with name "++  name ++  " has been already defined"
+                                            Just _ -> error $ "A varible with name "++ name  ++" already exists"
         --calc parameters >> return m
 
     exec (Call name args) m = case lookup name m of 
-                                    Nothing -> error "function not yet defined"
+                                    Nothing -> error $ "function "++ name ++" has not been defined"
                                     Just (FunctionHeader param (Block blk)) | length param == length args -> exec (Block ((initArgs param args m)++ blk) ) m
-                                    Just (FunctionHeader param (Block blk)) -> error $ "Expected number of arguments and paramter to match\nHowever received " 
+                                    Just (FunctionHeader param (Block blk)) -> error $ "Expected number of arguments and paramter to match in "++ name ++". However received " 
                                                                             ++ show (length args) ++ " arguments to fit " ++ show (length param) ++ " parameters"
-                                    Just (_) -> error $ name ++ "is a varible and not a function, perhaps try removing  ()"
+                                    Just (_) -> error $ name ++ "is a varible and not a function, perhaps try removing ()"
 
     calc :: [WValue] -> IO()
     calc [] = putStr "<- end" >> return ()
