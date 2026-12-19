@@ -16,6 +16,15 @@ error checking and provides reason of error.
  - Boolean
  - String
 
+### Order Of Operations \(Highest to Lowest\)
+- \(\)
+- unary minus, !
+- *, /
+- +, -
+- <=, >=, <, >
+- ==. !=
+- &&, ||
+  
 ### Supported Expressions
  - expression: an value, var or one of the following
  - Addition: expression + expression
@@ -65,6 +74,9 @@ error checking and provides reason of error.
 - arguments are expression separated by ","
 - count of parameters must equal expression
 
+## To Be Supported
+- Return statements
+  
 ## Building
 
 - save your W-Lang program with the extension *.w
